@@ -268,6 +268,17 @@ def overwrite_archive_day(branch: str, date: str, day: dict):
     _update_json_locked(ARCHIVE_FILE, _update)
 
 
+def overwrite_archive_days(items: list[tuple[str, str, dict]]):
+    """Пакетная версия overwrite_archive_day: items = [(branch, date, day), ...].
+    Все дни записываются за ОДНУ блокировку и ОДНУ запись файла — быстро и
+    атомарно (либо записались все дни пакета, либо ни одного)."""
+    def _update(archive):
+        for branch, date, day in items:
+            archive.setdefault(branch, {})[date] = day
+        return archive
+    _update_json_locked(ARCHIVE_FILE, _update)
+
+
 def set_archive_admin_name(branch: str, date: str, name: str) -> bool:
     """Задним числом проставить, кто дежурил администратором в уже
     архивированный день (нужно для истории зарплаты — раньше это поле
