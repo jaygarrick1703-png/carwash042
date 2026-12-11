@@ -15,7 +15,8 @@ from handlers.products import (
     step_product, cb_product, cb_product_payment,
     show_products_for_action, cb_delete_product,
 )
-from handlers.pdf_import import cb_import_branch, cb_import_confirm, cb_import_cancel
+from handlers.pdf_import import (cb_import_branch, cb_import_confirm, cb_import_cancel,
+                                 cb_zip_branch, cb_zip_skip, cb_zip_confirm, cb_zip_cancel)
 from sessions import get_branch_workers
 from config import PRODUCTS
 
@@ -88,6 +89,10 @@ async def button_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     elif data.startswith("impbr_"):    await cb_import_branch(update, context)
     elif data == "impconfirm":         await cb_import_confirm(update, context)
     elif data == "impcancel":          await cb_import_cancel(update, context)
+    elif data.startswith("impzbr_"):   await cb_zip_branch(update, context)
+    elif data == "impzskip":           await cb_zip_skip(update, context)
+    elif data == "impzconfirm":        await cb_zip_confirm(update, context)
+    elif data == "impzcancel":         await cb_zip_cancel(update, context)
 
     elif data == "cmd_summary":  await show_summary(update, context)
     elif data == "cmd_list":     await show_list(update, context)
